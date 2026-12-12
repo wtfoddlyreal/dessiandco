@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050510">
+<meta name="description" content="Dessi & Co. — Inspired by Despina. The Future Is Unwritten.">
+<title>Dessi & Co. | The Future Is Unwritten</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #fff;
+  background: #050510;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 15% 30%, #48137855, transparent 40%),
+    radial-gradient(circle at 85% 70%, #005b9955, transparent 40%),
+    radial-gradient(circle at 50% 90%, #ae175b33, transparent 40%);
+  animation: atmosphere 8s ease-in-out infinite alternate;
+}
+
+@keyframes atmosphere {
+  from { opacity: .5; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+
+header {
+  max-width: 1400px;
+  margin: auto;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  font-size: 18px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+select {
+  background: #121222;
+  color: white;
+  border: 1px solid #7663b5;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1400px;
+  margin: auto;
+  padding: 15px 5% 50px;
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  max-width: 1100px;
+  height: auto;
+  margin: auto;
+  border-radius: 20px;
+  box-shadow: 0 0 60px #7035c52b;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 35px;
+  padding: 12px 22px;
+  border: 1px solid #a477e8;
+  border-radius: 50px;
+  background: #191329;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  background: #cf75ff;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #cf75ff;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .35; }
+}
+
+h1 {
+  font-size: clamp(30px, 5vw, 64px);
+  letter-spacing: 5px;
+  margin: 25px 0 15px;
+  background: linear-gradient(90deg, #55ddff, #ffffff, #e777ff, #ffc47b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro {
+  max-width: 700px;
+  margin: 0 auto 45px;
+  color: #b9b9ce;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 16px;
+}
+
+.project {
+  padding: 25px 15px;
+  background: #111120cc;
+  border: 1px solid #ffffff18;
+  border-radius: 16px;
+  transition: transform .3s, border-color .3s;
+}
+
+.project:hover {
+  transform: translateY(-5px);
+  border-color: #b96eff;
+}
+
+.symbol {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.project h2 {
+  font-size: 17px;
+  min-height: 42px;
+}
+
+.project p {
+  font-size: 14px;
+  color: #aaaac0;
+  min-height: 42px;
+  line-height: 1.5;
+}
+
+.soon, .visit {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.soon {
+  color: #c9a6ff;
+  border: 1px solid #7654a8;
+}
+
+.visit {
+  color: #75ffca;
+  border: 1px solid #48b991;
+  text-decoration: none;
+}
+
+.visit:hover {
+  background: #174b3c;
+}
+
+footer {
+  border-top: 1px solid #ffffff15;
+  padding: 35px 20px;
+  color: #9999b0;
+  font-size: 12px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+.dedication {
+  color: #e6c6ff;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  header { padding: 15px; }
+  .brand { font-size: 14px; }
+  main { padding: 10px 15px 35px; }
+  .poster { border-radius: 10px; }
+  .projects { grid-template-columns: 1fr; }
+  .project h2, .project p { min-height: 0; }
+  h1 { letter-spacing: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow" aria-hidden="true"></div>
+
+<header>
+  <div class="brand">DESSI &amp; CO.</div>
+
+  <select id="language" aria-label="Language">
+    <option value="en">English</option>
+    <option value="tr">Türkçe</option>
+    <option value="de">Deutsch</option>
+    <option value="ru">Русский</option>
+  </select>
+</header>
+
+<main>
+
+  <img class="poster"
+    src="./Futuristisches%20Dessi%20%26%20Co.%20Markenposter.png"
+    alt="Dessi &amp; Co. — Inspired by Despina. The Future Is Unwritten.">
+
+  <div class="status">
+    <span class="dot"></span>
+    <span data-i="0">UNDER CONSTRUCTION</span>
+  </div>
+
+  <h1 data-i="1">THE FUTURE IS UNWRITTEN.</h1>
+
+  <p class="intro" data-i="2">
+    A new world of ideas, creativity, technology
+    and meaningful projects is taking shape.
+    Our journey has only just begun.
+  </p>
+
+  <section class="projects">
+
+    <article class="project">
+      <div class="symbol">👁️</div>
+      <h2>WTF ODDLY REAL</h2>
+      <p data-i="3">Real stories. Strange facts. Your theory.</p>
+      <a class="visit"
+         href="https://wtfoddlyreal.com"
+         target="_blank"
+         rel="noopener noreferrer"
+         data-i="8">VISIT WEBSITE</a>
+    </article>
+
+    <article class="project">
+      <div class="symbol">✈️</div>
+      <h2>TRAVEL HOLIDAY</h2>
+      <p data-i="4">Discover the world. Create new memories.</p>
+      <span class="soon" data-i="9">COMING SOON</span>
+    </article>
+
+    <article class="project">
+      <div class="symbol">🛍️</div>
+      <h2>ETSY STORE</h2>
+      <p data-i="5">Creative designs and unique discoveries.</p>
+      <span class="soon" data-i="9">COMING SOON</span>
+    </article>
+
+    <article class="project">
+      <div class="symbol">🏪</div>
+      <h2>SHOPIFY STORE</h2>
+      <p data-i="6">A new online shopping experience.</p>
+      <span class="soon" data-i="9">COMING SOON</span>
+    </article>
+
+    <article class="project">
+      <div class="symbol">🤝</div>
+      <h2>İYİLİK KÖPRÜSÜ</h2>
+      <p data-i="7">Connecting kindness with those who need it.</p>
+      <span class="soon" data-i="9">COMING SOON</span>
+    </article>
+
+  </section>
+</main>
+
+<footer>
+  <div class="dedication">INSPIRED BY DESPINA</div>
+  <div data-i="10">BUSINESS · INNOVATION · IMPACT</div>
+  <div>© <span id="year">2026</span> DESSI &amp; CO.</div>
+  <div>dessiandco.com</div>
+</footer>
+
+<script>
+const translations = {
+
+  en: [
+    "UNDER CONSTRUCTION",
+    "THE FUTURE IS UNWRITTEN.",
+    "A new world of ideas, creativity, technology and meaningful projects is taking shape. Our journey has only just begun.",
+    "Real stories. Strange facts. Your theory.",
+    "Discover the world. Create new memories.",
+    "Creative designs and unique discoveries.",
+    "A new online shopping experience.",
+    "Connecting kindness with those who need it.",
+    "VISIT WEBSITE",
+    "COMING SOON",
+    "BUSINESS · INNOVATION · IMPACT"
+  ],
+
+  tr: [
+    "YAPIM AŞAMASINDA",
+    "GELECEK HENÜZ YAZILMADI.",
+    "Fikirlerin, yaratıcılığın, teknolojinin ve anlamlı projelerin yeni dünyası şekilleniyor. Yolculuğumuz daha yeni başladı.",
+    "Gerçek hikâyeler. Tuhaf gerçekler. Senin teorin.",
+    "Dünyayı keşfet. Yeni anılar biriktir.",
+    "Yaratıcı tasarımlar ve benzersiz keşifler.",
+    "Yeni bir online alışveriş deneyimi.",
+    "İyilik yapmak isteyenlerle ihtiyaç sahiplerini buluşturuyoruz.",
+    "SİTEYİ ZİYARET ET",
+    "ÇOK YAKINDA",
+    "TİCARET · YENİLİK · TOPLUMSAL FAYDA"
+  ],
+
+  de: [
+    "IM AUFBAU",
+    "DIE ZUKUNFT IST NOCH UNGESCHRIEBEN.",
+    "Eine neue Welt voller Ideen, Kreativität, Technologie und sinnvoller Projekte entsteht. Unsere Reise hat gerade erst begonnen.",
+    "Wahre Geschichten. Seltsame Fakten. Deine Theorie.",
+    "Entdecke die Welt. Schaffe neue Erinnerungen.",
+    "Kreative Designs und einzigartige Entdeckungen.",
+    "Ein neues Online-Shopping-Erlebnis.",
+    "Wir verbinden Hilfsbereitschaft mit Menschen, die Hilfe benötigen.",
+    "WEBSITE BESUCHEN",
+    "DEMNÄCHST",
+    "BUSINESS · INNOVATION · SOZIALE WIRKUNG"
+  ],
+
+  ru: [
+    "САЙТ В РАЗРАБОТКЕ",
+    "БУДУЩЕЕ ЕЩЁ НЕ НАПИСАНО.",
+    "Создаётся новый мир идей, творчества, технологий и значимых проектов. Наше путешествие только начинается.",
+    "Реальные истории. Странные факты. Ваша теория.",
+    "Откройте мир. Создавайте новые воспоминания.",
+    "Креативный дизайн и уникальные открытия.",
+    "Новый опыт онлайн-покупок.",
+    "Объединяем тех, кто хочет помочь, с теми, кто нуждается в помощи.",
+    "ПОСЕТИТЬ САЙТ",
+    "СКОРО",
+    "БИЗНЕС · ИННОВАЦИИ · СОЦИАЛЬНАЯ ПОЛЬЗА"
+  ]
+};
+
+const picker = document.getElementById("language");
+
+function changeLanguage(lang) {
+  if (!translations[lang]) lang = "en";
+
+  document.documentElement.lang = lang;
+  picker.value = lang;
+
+  document.querySelectorAll("[data-i]").forEach(element => {
+    element.textContent = translations[lang][Number(element.dataset.i)];
+  });
+
+  try {
+    localStorage.setItem("dessi-language", lang);
+  } catch (error) {}
+}
+
+let savedLanguage;
+
+try {
+  savedLanguage = localStorage.getItem("dessi-language");
+} catch (error) {}
+
+const browserLanguage = (navigator.language || "en").split("-")[0];
+
+changeLanguage(savedLanguage || browserLanguage);
+
+picker.addEventListener("change", () => {
+  changeLanguage(picker.value);
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
