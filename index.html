@@ -761,6 +761,11 @@ function changeLanguage(lang) {
 
   document.documentElement.lang = lang;
   picker.value = lang;
+  document.querySelectorAll('a[href^="https://wtfoddlyreal.com"]').forEach(link => {
+    const url = new URL(link.href);
+    url.searchParams.set("lang", lang);
+    link.href = url.href;
+  });
 
   document.querySelectorAll("[data-i]").forEach(el => {
     el.textContent = translations[lang][Number(el.dataset.i)];
