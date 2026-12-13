@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050510">
-<meta name="description" content="Dessi & Co. — Inspired by Despina. The Future Is Unwritten.">
+<meta name="theme-color" content="#03030d">
 <title>Dessi & Co. | The Future Is Unwritten</title>
 
 <style>
@@ -12,195 +11,391 @@
   box-sizing: border-box;
 }
 
+:root {
+  --cyan: #00eaff;
+  --purple: #a855f7;
+  --pink: #ff49b9;
+}
+
 body {
   margin: 0;
-  min-height: 100vh;
+  background: #03030d;
+  color: white;
   font-family: Arial, Helvetica, sans-serif;
-  color: #fff;
-  background: #050510;
-  text-align: center;
   overflow-x: hidden;
+  text-align: center;
 }
 
-.glow {
+#space {
   position: fixed;
   inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(circle at 15% 30%, #48137855, transparent 40%),
-    radial-gradient(circle at 85% 70%, #005b9955, transparent 40%),
-    radial-gradient(circle at 50% 90%, #ae175b33, transparent 40%);
-  animation: atmosphere 8s ease-in-out infinite alternate;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
 
-@keyframes atmosphere {
-  from { opacity: .5; transform: scale(1); }
-  to { opacity: 1; transform: scale(1.12); }
+.nebula {
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, #7928ca55, transparent 35%),
+    radial-gradient(circle at 80% 60%, #0077ff44, transparent 35%),
+    radial-gradient(circle at 50% 80%, #ff008833, transparent 30%);
+  animation: nebulaMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaMove {
+  from { transform: translate(-5%, -5%) rotate(0deg); }
+  to { transform: translate(5%, 5%) rotate(12deg); }
+}
+
+header, main, footer {
+  position: relative;
+  z-index: 2;
 }
 
 header {
-  max-width: 1400px;
-  margin: auto;
-  padding: 20px 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  padding: 22px 5%;
+  background: #08081588;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #ffffff15;
 }
 
 .brand {
-  font-size: 18px;
-  letter-spacing: 3px;
   font-weight: bold;
+  letter-spacing: 4px;
+  color: white;
+  text-shadow: 0 0 20px var(--cyan);
 }
 
 select {
-  background: #121222;
   color: white;
-  border: 1px solid #7663b5;
-  padding: 10px;
-  border-radius: 8px;
-  font-size: 14px;
+  background: #121224;
+  border: 1px solid var(--purple);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
 }
 
-main {
-  max-width: 1400px;
+.hero {
+  padding: 65px 20px 30px;
+  max-width: 1150px;
   margin: auto;
-  padding: 15px 5% 50px;
+}
+
+.logo-frame {
+  position: relative;
+  width: min(850px, 94%);
+  margin: auto;
+  padding: 3px;
+  border-radius: 25px;
+  isolation: isolate;
+  overflow: hidden;
+  animation: float 5s ease-in-out infinite;
+  box-shadow: 0 0 45px #8a2be255;
+}
+
+.logo-frame::before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  background: conic-gradient(
+    transparent,
+    #00eaff,
+    transparent,
+    #a855f7,
+    transparent,
+    #ff49b9,
+    transparent
+  );
+  animation: rotate 5s linear infinite;
+  z-index: -1;
 }
 
 .poster {
-  display: block;
   width: 100%;
-  max-width: 1100px;
   height: auto;
-  margin: auto;
-  border-radius: 20px;
-  box-shadow: 0 0 60px #7035c52b;
+  display: block;
+  border-radius: 23px;
+  position: relative;
+}
+
+.scan {
+  position: absolute;
+  inset: 3px;
+  overflow: hidden;
+  border-radius: 23px;
+  pointer-events: none;
+}
+
+.scan::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background: linear-gradient(
+    transparent,
+    #00eaff25,
+    #ffffff55,
+    transparent
+  );
+  animation: scanning 6s linear infinite;
+}
+
+@keyframes scanning {
+  from { top: -40%; }
+  to { top: 110%; }
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 0 40px #a855f755;
+  }
+  50% {
+    transform: translateY(-12px);
+    box-shadow: 0 0 75px #00eaff66;
+  }
 }
 
 .status {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 35px;
-  padding: 12px 22px;
-  border: 1px solid #a477e8;
+  gap: 12px;
+  margin-top: 45px;
+  padding: 12px 25px;
+  border: 1px solid #00eaff77;
+  background: #00eaff0c;
   border-radius: 50px;
-  background: #191329;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   font-size: 12px;
+  color: var(--cyan);
+  animation: statusGlow 2s infinite alternate;
 }
 
 .dot {
   width: 9px;
   height: 9px;
-  background: #cf75ff;
   border-radius: 50%;
-  box-shadow: 0 0 15px #cf75ff;
-  animation: pulse 1.8s infinite;
+  background: var(--cyan);
+  box-shadow: 0 0 15px var(--cyan);
+  animation: blink 1s infinite alternate;
 }
 
-@keyframes pulse {
-  50% { opacity: .35; }
+@keyframes blink {
+  to { opacity: .2; }
+}
+
+@keyframes statusGlow {
+  to { box-shadow: 0 0 25px #00eaff55; }
 }
 
 h1 {
-  font-size: clamp(30px, 5vw, 64px);
-  letter-spacing: 5px;
-  margin: 25px 0 15px;
-  background: linear-gradient(90deg, #55ddff, #ffffff, #e777ff, #ffc47b);
-  -webkit-background-clip: text;
+  margin: 25px auto 15px;
+  font-size: clamp(30px, 5vw, 68px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  line-height: 1.2;
+  background: linear-gradient(
+    90deg,
+    #00eaff,
+    #ffffff,
+    #a855f7,
+    #ff49b9,
+    #00eaff
+  );
+  background-size: 300% 100%;
   background-clip: text;
+  -webkit-background-clip: text;
   color: transparent;
+  animation: gradientMove 4s linear infinite;
+}
+
+@keyframes gradientMove {
+  to { background-position: 300% 0; }
 }
 
 .intro {
-  max-width: 700px;
-  margin: 0 auto 45px;
-  color: #b9b9ce;
+  max-width: 750px;
+  margin: 20px auto 30px;
   font-size: 17px;
+  color: #c0bfd7;
   line-height: 1.8;
 }
 
+.divider {
+  width: 70%;
+  max-width: 600px;
+  height: 2px;
+  margin: 35px auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cyan),
+    var(--purple),
+    transparent
+  );
+  box-shadow: 0 0 15px var(--purple);
+}
+
+.section-title {
+  letter-spacing: 5px;
+  font-size: 20px;
+  margin: 30px 0;
+}
+
 .projects {
+  max-width: 1400px;
+  margin: auto;
+  padding: 10px 5% 65px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 20px;
 }
 
 .project {
-  padding: 25px 15px;
-  background: #111120cc;
-  border: 1px solid #ffffff18;
-  border-radius: 16px;
-  transition: transform .3s, border-color .3s;
+  --accent: #00eaff;
+  position: relative;
+  overflow: hidden;
+  padding: 30px 18px;
+  background: linear-gradient(145deg, #18182cbb, #080813cc);
+  backdrop-filter: blur(15px);
+  border: 1px solid #ffffff20;
+  border-radius: 20px;
+  transition: transform .35s, box-shadow .35s, border-color .35s;
+  animation: appear .8s ease both;
 }
 
-.project:hover {
-  transform: translateY(-5px);
-  border-color: #b96eff;
+.project:nth-child(2) {
+  --accent: #a855f7;
+  animation-delay: .15s;
+}
+
+.project:nth-child(3) {
+  --accent: #ff9f43;
+  animation-delay: .3s;
+}
+
+.project:nth-child(4) {
+  --accent: #49ffad;
+  animation-delay: .45s;
+}
+
+.project:nth-child(5) {
+  --accent: #ff49b9;
+  animation-delay: .6s;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.project::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg, transparent, var(--accent), transparent
+  );
+  animation: lightTravel 3s linear infinite;
+}
+
+@keyframes lightTravel {
+  to { left: 100%; }
+}
+
+.project:hover,
+.project:focus-within {
+  transform: translateY(-10px);
+  border-color: var(--accent);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .symbol {
-  font-size: 34px;
-  margin-bottom: 15px;
+  font-size: 42px;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 0 12px var(--accent));
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  50% { transform: translateY(-7px); }
 }
 
 .project h2 {
   font-size: 17px;
+  letter-spacing: 1px;
   min-height: 42px;
 }
 
 .project p {
   font-size: 14px;
-  color: #aaaac0;
-  min-height: 42px;
-  line-height: 1.5;
+  color: #b5b4ca;
+  line-height: 1.6;
+  min-height: 65px;
 }
 
-.soon, .visit {
+.visit, .soon {
   display: inline-block;
-  padding: 9px 16px;
+  padding: 11px 18px;
+  border: 1px solid var(--accent);
   border-radius: 30px;
+  color: var(--accent);
+  text-decoration: none;
   font-size: 11px;
   letter-spacing: 1px;
 }
 
-.soon {
-  color: #c9a6ff;
-  border: 1px solid #7654a8;
-}
-
 .visit {
-  color: #75ffca;
-  border: 1px solid #48b991;
-  text-decoration: none;
+  box-shadow: 0 0 15px #00eaff44;
+  transition: .3s;
 }
 
 .visit:hover {
-  background: #174b3c;
+  background: var(--cyan);
+  color: #000;
+  box-shadow: 0 0 30px var(--cyan);
 }
 
 footer {
-  border-top: 1px solid #ffffff15;
-  padding: 35px 20px;
+  padding: 40px 20px;
+  border-top: 1px solid #ffffff20;
+  background: #080815aa;
   color: #9999b0;
   font-size: 12px;
   letter-spacing: 2px;
-  line-height: 2;
+  line-height: 2.3;
 }
 
 .dedication {
-  color: #e6c6ff;
-  margin-bottom: 10px;
+  font-size: 16px;
+  letter-spacing: 5px;
+  color: #e8c6ff;
+  text-shadow: 0 0 15px var(--purple);
 }
 
 @media (max-width: 600px) {
   header { padding: 15px; }
-  .brand { font-size: 14px; }
-  main { padding: 10px 15px 35px; }
-  .poster { border-radius: 10px; }
+  .brand { font-size: 13px; letter-spacing: 2px; }
+  select { padding: 8px; }
+  .hero { padding: 40px 12px 15px; }
+  .logo-frame { width: 100%; border-radius: 13px; }
+  .poster, .scan { border-radius: 11px; }
   .projects { grid-template-columns: 1fr; }
   .project h2, .project p { min-height: 0; }
   h1 { letter-spacing: 2px; }
@@ -217,11 +412,11 @@ footer {
 
 <body>
 
-<div class="glow" aria-hidden="true"></div>
+<div class="nebula" aria-hidden="true"></div>
+<canvas id="space" aria-hidden="true"></canvas>
 
 <header>
   <div class="brand">DESSI &amp; CO.</div>
-
   <select id="language" aria-label="Language">
     <option value="en">English</option>
     <option value="tr">Türkçe</option>
@@ -232,130 +427,153 @@ footer {
 
 <main>
 
-  <img class="poster"
-    src="./Futuristisches%20Dessi%20%26%20Co.%20Markenposter.png"
-    alt="Dessi &amp; Co. — Inspired by Despina. The Future Is Unwritten.">
+<section class="hero">
+
+  <div class="logo-frame">
+    <img class="poster"
+      src="./Futuristisches%20Dessi%20%26%20Co.%20Markenposter.png"
+      alt="Dessi & Co. — Inspired by Despina">
+    <div class="scan" aria-hidden="true"></div>
+  </div>
 
   <div class="status">
     <span class="dot"></span>
-    <span data-i="0">UNDER CONSTRUCTION</span>
+    <span data-i="0">COMING SOON</span>
   </div>
 
   <h1 data-i="1">THE FUTURE IS UNWRITTEN.</h1>
 
   <p class="intro" data-i="2">
-    A new world of ideas, creativity, technology
-    and meaningful projects is taking shape.
-    Our journey has only just begun.
+    Where imagination meets technology.
+    A new universe of ideas, creativity and meaningful projects.
   </p>
 
-  <section class="projects">
+  <div class="divider"></div>
 
-    <article class="project">
-      <div class="symbol">👁️</div>
-      <h2>WTF ODDLY REAL</h2>
-      <p data-i="3">Real stories. Strange facts. Your theory.</p>
-      <a class="visit"
-         href="https://wtfoddlyreal.com"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-i="8">VISIT WEBSITE</a>
-    </article>
+  <h2 class="section-title" data-i="3">OUR UNIVERSE</h2>
 
-    <article class="project">
-      <div class="symbol">✈️</div>
-      <h2>TRAVEL HOLIDAY</h2>
-      <p data-i="4">Discover the world. Create new memories.</p>
-      <span class="soon" data-i="9">COMING SOON</span>
-    </article>
+</section>
 
-    <article class="project">
-      <div class="symbol">🛍️</div>
-      <h2>ETSY STORE</h2>
-      <p data-i="5">Creative designs and unique discoveries.</p>
-      <span class="soon" data-i="9">COMING SOON</span>
-    </article>
+<section class="projects">
 
-    <article class="project">
-      <div class="symbol">🏪</div>
-      <h2>SHOPIFY STORE</h2>
-      <p data-i="6">A new online shopping experience.</p>
-      <span class="soon" data-i="9">COMING SOON</span>
-    </article>
+  <article class="project">
+    <div class="symbol">👁️</div>
+    <h2>WTF ODDLY REAL</h2>
+    <p data-i="4">Real stories. Strange facts. Your theory.</p>
+    <a class="visit"
+      href="https://wtfoddlyreal.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-i="9">EXPLORE NOW</a>
+  </article>
 
-    <article class="project">
-      <div class="symbol">🤝</div>
-      <h2>İYİLİK KÖPRÜSÜ</h2>
-      <p data-i="7">Connecting kindness with those who need it.</p>
-      <span class="soon" data-i="9">COMING SOON</span>
-    </article>
+  <article class="project">
+    <div class="symbol">✈️</div>
+    <h2>TRAVEL HOLIDAY</h2>
+    <p data-i="5">Discover the world. Create unforgettable memories.</p>
+    <span class="soon" data-i="10">IN DEVELOPMENT</span>
+  </article>
 
-  </section>
+  <article class="project">
+    <div class="symbol">🛍️</div>
+    <h2>ETSY STORE</h2>
+    <p data-i="6">Creative designs and unique discoveries.</p>
+    <span class="soon" data-i="11">COMING SOON</span>
+  </article>
+
+  <article class="project">
+    <div class="symbol">🏪</div>
+    <h2>SHOPIFY STORE</h2>
+    <p data-i="7">A new dimension of online shopping.</p>
+    <span class="soon" data-i="11">COMING SOON</span>
+  </article>
+
+  <article class="project">
+    <div class="symbol">🤝</div>
+    <h2>İYİLİK KÖPRÜSÜ</h2>
+    <p data-i="8">Building bridges between kindness and those in need.</p>
+    <span class="soon" data-i="12">IN PLANNING</span>
+  </article>
+
+</section>
+
 </main>
 
 <footer>
   <div class="dedication">INSPIRED BY DESPINA</div>
-  <div data-i="10">BUSINESS · INNOVATION · IMPACT</div>
+  <div data-i="13">BUSINESS · INNOVATION · IMPACT</div>
   <div>© <span id="year">2026</span> DESSI &amp; CO.</div>
   <div>dessiandco.com</div>
 </footer>
 
 <script>
-const translations = {
 
+const translations = {
   en: [
-    "UNDER CONSTRUCTION",
-    "THE FUTURE IS UNWRITTEN.",
-    "A new world of ideas, creativity, technology and meaningful projects is taking shape. Our journey has only just begun.",
-    "Real stories. Strange facts. Your theory.",
-    "Discover the world. Create new memories.",
-    "Creative designs and unique discoveries.",
-    "A new online shopping experience.",
-    "Connecting kindness with those who need it.",
-    "VISIT WEBSITE",
     "COMING SOON",
+    "THE FUTURE IS UNWRITTEN.",
+    "Where imagination meets technology. A new universe of ideas, creativity and meaningful projects.",
+    "OUR UNIVERSE",
+    "Real stories. Strange facts. Your theory.",
+    "Discover the world. Create unforgettable memories.",
+    "Creative designs and unique discoveries.",
+    "A new dimension of online shopping.",
+    "Building bridges between kindness and those in need.",
+    "EXPLORE NOW",
+    "IN DEVELOPMENT",
+    "COMING SOON",
+    "IN PLANNING",
     "BUSINESS · INNOVATION · IMPACT"
   ],
 
   tr: [
-    "YAPIM AŞAMASINDA",
-    "GELECEK HENÜZ YAZILMADI.",
-    "Fikirlerin, yaratıcılığın, teknolojinin ve anlamlı projelerin yeni dünyası şekilleniyor. Yolculuğumuz daha yeni başladı.",
-    "Gerçek hikâyeler. Tuhaf gerçekler. Senin teorin.",
-    "Dünyayı keşfet. Yeni anılar biriktir.",
-    "Yaratıcı tasarımlar ve benzersiz keşifler.",
-    "Yeni bir online alışveriş deneyimi.",
-    "İyilik yapmak isteyenlerle ihtiyaç sahiplerini buluşturuyoruz.",
-    "SİTEYİ ZİYARET ET",
     "ÇOK YAKINDA",
+    "GELECEK HENÜZ YAZILMADI.",
+    "Hayal gücünün teknolojiyle buluştuğu yer. Fikirlerin, yaratıcılığın ve anlamlı projelerin yeni evreni.",
+    "PROJELERİMİZ",
+    "Gerçek hikâyeler. Tuhaf gerçekler. Senin teorin.",
+    "Dünyayı keşfet. Unutulmaz anılar biriktir.",
+    "Yaratıcı tasarımlar ve benzersiz keşifler.",
+    "Online alışverişin yeni boyutu.",
+    "İyilik yapmak isteyenlerle ihtiyaç sahipleri arasında köprü kuruyoruz.",
+    "HEMEN KEŞFET",
+    "GELİŞTİRİLİYOR",
+    "ÇOK YAKINDA",
+    "PLANLAMA AŞAMASINDA",
     "TİCARET · YENİLİK · TOPLUMSAL FAYDA"
   ],
 
   de: [
-    "IM AUFBAU",
-    "DIE ZUKUNFT IST NOCH UNGESCHRIEBEN.",
-    "Eine neue Welt voller Ideen, Kreativität, Technologie und sinnvoller Projekte entsteht. Unsere Reise hat gerade erst begonnen.",
-    "Wahre Geschichten. Seltsame Fakten. Deine Theorie.",
-    "Entdecke die Welt. Schaffe neue Erinnerungen.",
-    "Kreative Designs und einzigartige Entdeckungen.",
-    "Ein neues Online-Shopping-Erlebnis.",
-    "Wir verbinden Hilfsbereitschaft mit Menschen, die Hilfe benötigen.",
-    "WEBSITE BESUCHEN",
     "DEMNÄCHST",
+    "DIE ZUKUNFT IST NOCH UNGESCHRIEBEN.",
+    "Wo Fantasie auf Technologie trifft. Ein neues Universum voller Ideen, Kreativität und sinnvoller Projekte.",
+    "UNSER UNIVERSUM",
+    "Wahre Geschichten. Seltsame Fakten. Deine Theorie.",
+    "Entdecke die Welt. Schaffe unvergessliche Erinnerungen.",
+    "Kreative Designs und einzigartige Entdeckungen.",
+    "Eine neue Dimension des Online-Shoppings.",
+    "Wir bauen Brücken zwischen Hilfsbereitschaft und Menschen in Not.",
+    "JETZT ENTDECKEN",
+    "IN ENTWICKLUNG",
+    "DEMNÄCHST",
+    "IN PLANUNG",
     "BUSINESS · INNOVATION · SOZIALE WIRKUNG"
   ],
 
   ru: [
-    "САЙТ В РАЗРАБОТКЕ",
-    "БУДУЩЕЕ ЕЩЁ НЕ НАПИСАНО.",
-    "Создаётся новый мир идей, творчества, технологий и значимых проектов. Наше путешествие только начинается.",
-    "Реальные истории. Странные факты. Ваша теория.",
-    "Откройте мир. Создавайте новые воспоминания.",
-    "Креативный дизайн и уникальные открытия.",
-    "Новый опыт онлайн-покупок.",
-    "Объединяем тех, кто хочет помочь, с теми, кто нуждается в помощи.",
-    "ПОСЕТИТЬ САЙТ",
     "СКОРО",
+    "БУДУЩЕЕ ЕЩЁ НЕ НАПИСАНО.",
+    "Место, где воображение встречается с технологиями. Новая вселенная идей, творчества и значимых проектов.",
+    "НАША ВСЕЛЕННАЯ",
+    "Реальные истории. Странные факты. Ваша теория.",
+    "Откройте мир. Создавайте незабываемые воспоминания.",
+    "Креативный дизайн и уникальные открытия.",
+    "Новое измерение онлайн-покупок.",
+    "Строим мосты между добротой и теми, кто нуждается в помощи.",
+    "ИССЛЕДОВАТЬ",
+    "В РАЗРАБОТКЕ",
+    "СКОРО",
+    "В ПЛАНАХ",
     "БИЗНЕС · ИННОВАЦИИ · СОЦИАЛЬНАЯ ПОЛЬЗА"
   ]
 };
@@ -368,30 +586,118 @@ function changeLanguage(lang) {
   document.documentElement.lang = lang;
   picker.value = lang;
 
-  document.querySelectorAll("[data-i]").forEach(element => {
-    element.textContent = translations[lang][Number(element.dataset.i)];
+  document.querySelectorAll("[data-i]").forEach(el => {
+    el.textContent = translations[lang][Number(el.dataset.i)];
   });
 
   try {
     localStorage.setItem("dessi-language", lang);
-  } catch (error) {}
+  } catch (e) {}
 }
 
 let savedLanguage;
 
 try {
   savedLanguage = localStorage.getItem("dessi-language");
-} catch (error) {}
+} catch (e) {}
 
-const browserLanguage = (navigator.language || "en").split("-")[0];
-
-changeLanguage(savedLanguage || browserLanguage);
+changeLanguage(
+  savedLanguage ||
+  (navigator.language || "en").split("-")[0]
+);
 
 picker.addEventListener("change", () => {
   changeLanguage(picker.value);
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+
+// ANIMATED SPACE BACKGROUND
+
+const canvas = document.getElementById("space");
+const ctx = canvas.getContext("2d");
+
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
+
+let stars = [];
+let width, height;
+let animationId = null;
+
+function resizeSpace() {
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  const count = width < 600 ? 100 : 220;
+
+  stars = Array.from({ length: count }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    size: Math.random() * 1.8 + .3,
+    speed: Math.random() * .8 + .15,
+    phase: Math.random() * Math.PI * 2
+  }));
+}
+
+function drawSpace(time = 0) {
+  ctx.clearRect(0, 0, width, height);
+
+  stars.forEach(star => {
+    if (!reducedMotion.matches) {
+      star.y += star.speed;
+
+      if (star.y > height) {
+        star.y = 0;
+        star.x = Math.random() * width;
+      }
+    }
+
+    const alpha = reducedMotion.matches
+      ? .7
+      : .45 + Math.sin(time * .002 + star.phase) * .35;
+
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(200,225,255,${alpha})`;
+    ctx.fill();
+  });
+
+  if (!reducedMotion.matches && !document.hidden) {
+    animationId = requestAnimationFrame(drawSpace);
+  }
+}
+
+function restartSpace() {
+  if (animationId !== null) {
+    cancelAnimationFrame(animationId);
+  }
+
+  animationId = null;
+  drawSpace();
+}
+
+window.addEventListener("resize", () => {
+  resizeSpace();
+  restartSpace();
+});
+
+document.addEventListener("visibilitychange", restartSpace);
+
+reducedMotion.addEventListener("change", restartSpace);
+
+resizeSpace();
+restartSpace();
+
 </script>
 
 </body>
