@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#03030d">
-<title>Dessi & Co. | The Future Is Unwritten</title>
+<meta name="theme-color" content="#03040e">
+<title>Dessi & Co. | Living Universe</title>
 
 <style>
 * {
@@ -17,13 +17,18 @@
   --pink: #ff49b9;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
 body {
   margin: 0;
-  background: #03030d;
+  background: #03040e;
   color: white;
   font-family: Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
   text-align: center;
+  overflow-x: hidden;
 }
 
 #space {
@@ -37,159 +42,297 @@ body {
 
 .nebula {
   position: fixed;
-  inset: -20%;
+  inset: -30%;
   pointer-events: none;
   background:
     radial-gradient(circle at 20% 30%, #7928ca55, transparent 35%),
     radial-gradient(circle at 80% 60%, #0077ff44, transparent 35%),
     radial-gradient(circle at 50% 80%, #ff008833, transparent 30%);
-  animation: nebulaMove 12s ease-in-out infinite alternate;
+  animation: nebula 15s ease-in-out infinite alternate;
 }
 
-@keyframes nebulaMove {
-  from { transform: translate(-5%, -5%) rotate(0deg); }
-  to { transform: translate(5%, 5%) rotate(12deg); }
+@keyframes nebula {
+  to { transform: rotate(15deg) scale(1.15); }
 }
 
-header, main, footer {
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 5%;
+  background: #050510e8;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid #00eaff33;
+}
+
+.home-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: white;
+}
+
+.mini-dc {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--cyan);
+  background: linear-gradient(145deg, #242442, #050510);
+  box-shadow: 0 0 20px #00eaff55;
+  font-size: 21px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -4px;
+  padding-right: 4px;
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.home-logo:hover .mini-dc {
+  box-shadow: 0 0 30px var(--cyan);
+}
+
+select {
+  padding: 10px 12px;
+  background: #101023;
+  border: 1px solid #a855f788;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+}
+
+main, footer {
   position: relative;
   z-index: 2;
 }
 
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 22px 5%;
-  background: #08081588;
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid #ffffff15;
-}
-
-.brand {
-  font-weight: bold;
-  letter-spacing: 4px;
-  color: white;
-  text-shadow: 0 0 20px var(--cyan);
-}
-
-select {
-  color: white;
-  background: #121224;
-  border: 1px solid var(--purple);
-  padding: 10px 14px;
-  border-radius: 12px;
-  cursor: pointer;
-}
-
 .hero {
-  padding: 65px 20px 30px;
-  max-width: 1150px;
-  margin: auto;
+  min-height: 85vh;
+  padding: 35px 15px 50px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.logo-frame {
+.universe {
   position: relative;
-  width: min(850px, 94%);
-  margin: auto;
-  padding: 3px;
-  border-radius: 25px;
-  isolation: isolate;
-  overflow: hidden;
-  animation: float 5s ease-in-out infinite;
-  box-shadow: 0 0 45px #8a2be255;
+  width: min(540px, 94vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  perspective: 900px;
 }
 
-.logo-frame::before {
+.planet {
+  position: absolute;
+  width: 58%;
+  height: 58%;
+  top: 21%;
+  left: 21%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #06447c;
+  box-shadow:
+    0 0 20px #00eaff,
+    0 0 65px #0077ff99,
+    0 0 120px #572aff55;
+}
+
+.earth-map {
+  position: absolute;
+  inset: 0;
+  width: 200%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400'%3E%3Crect width='800' height='400' fill='%23052b62'/%3E%3Cg fill='%2323b99d' stroke='%2365e8c7' stroke-width='2'%3E%3Cpath d='M30 80L90 45 155 55 195 90 170 120 130 135 105 180 70 155 45 115Z'/%3E%3Cpath d='M130 185L180 175 210 210 190 265 160 330 140 285 125 230Z'/%3E%3Cpath d='M290 55L330 30 365 60 350 100 310 110Z'/%3E%3Cpath d='M355 110L400 75 445 85 465 125 430 155 380 145Z'/%3E%3Cpath d='M370 160L430 150 475 190 455 260 410 300 380 250 350 200Z'/%3E%3Cpath d='M440 85L510 45 590 65 650 45 735 85 765 130 710 170 650 145 610 205 560 180 520 135 475 145Z'/%3E%3Cpath d='M650 260L710 235 765 275 750 320 685 330 645 295Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%2372dcff' opacity='.25'%3E%3Cpath d='M0 100H800M0 200H800M0 300H800M100 0V400M200 0V400M300 0V400M400 0V400M500 0V400M600 0V400M700 0V400'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  animation: earthRotate 18s linear infinite;
+}
+
+@keyframes earthRotate {
+  to { transform: translateX(-50%); }
+}
+
+.planet::after {
   content: "";
   position: absolute;
-  inset: -100%;
-  background: conic-gradient(
-    transparent,
-    #00eaff,
-    transparent,
-    #a855f7,
-    transparent,
-    #ff49b9,
-    transparent
-  );
-  animation: rotate 5s linear infinite;
-  z-index: -1;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, #ffffff44, transparent 40%),
+    radial-gradient(circle at 35% 35%, transparent 30%, #00052288 65%, #00010d 100%);
+  box-shadow: inset 0 0 22px #00eaff88;
 }
 
-.poster {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 23px;
-  position: relative;
-}
-
-.scan {
+.ring {
   position: absolute;
-  inset: 3px;
-  overflow: hidden;
-  border-radius: 23px;
-  pointer-events: none;
+  top: 32%;
+  left: 2%;
+  width: 96%;
+  height: 36%;
+  border: 2px solid #00eaff99;
+  border-radius: 50%;
+  box-shadow:
+    0 0 15px #00eaff66,
+    inset 0 0 15px #00eaff33;
+  animation: ringMove 10s linear infinite;
 }
 
-.scan::after {
-  content: "";
+.ring.second {
+  border-color: #b45cff99;
+  box-shadow: 0 0 18px #b45cff77;
+  animation: ringReverse 13s linear infinite;
+}
+
+.ring.third {
+  width: 88%;
+  left: 6%;
+  border-color: #ff49b955;
+  animation: ringThird 16s linear infinite;
+}
+
+@keyframes ringMove {
+  from { transform: rotate(-25deg); }
+  to { transform: rotate(335deg); }
+}
+
+@keyframes ringReverse {
+  from { transform: rotate(65deg); }
+  to { transform: rotate(-295deg); }
+}
+
+@keyframes ringThird {
+  from { transform: rotate(110deg); }
+  to { transform: rotate(470deg); }
+}
+
+.orbit-star {
   position: absolute;
-  top: -40%;
-  left: 0;
-  width: 100%;
-  height: 30%;
-  background: linear-gradient(
-    transparent,
-    #00eaff25,
-    #ffffff55,
-    transparent
-  );
-  animation: scanning 6s linear infinite;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  animation: orbitStar 6s linear infinite;
 }
 
-@keyframes scanning {
-  from { top: -40%; }
-  to { top: 110%; }
+.orbit-star::before {
+  content: "✦";
+  position: absolute;
+  left: min(225px, 39vw);
+  top: -19px;
+  font-size: 38px;
+  color: white;
+  text-shadow:
+    0 0 8px white,
+    0 0 20px #00eaff,
+    0 0 40px #00eaff,
+    0 0 60px #a855f7;
 }
 
-@keyframes rotate {
+@keyframes orbitStar {
+  from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
-@keyframes float {
+.dc {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.dc span {
+  font-size: clamp(105px, 28vw, 220px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -.17em;
+  padding-right: .17em;
+  line-height: 1;
+  background: linear-gradient(
+    120deg,
+    #414761,
+    #a8c4dc,
+    #ffffff,
+    #586b9c,
+    #00eaff,
+    #ffffff,
+    #a855f7,
+    #414761
+  );
+  background-size: 300% 300%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px #ffffff88;
+  filter: drop-shadow(0 0 18px #00eaff88);
+  animation:
+    metalShine 4s linear infinite,
+    dcFloat 5s ease-in-out infinite;
+}
+
+@keyframes metalShine {
+  to { background-position: 300% 100%; }
+}
+
+@keyframes dcFloat {
   0%, 100% {
-    transform: translateY(0);
-    box-shadow: 0 0 40px #a855f755;
+    transform: translateY(0) rotateY(-12deg);
   }
   50% {
-    transform: translateY(-12px);
-    box-shadow: 0 0 75px #00eaff66;
+    transform: translateY(-12px) rotateY(12deg);
   }
+}
+
+.hero-brand {
+  font-size: clamp(30px, 7vw, 66px);
+  font-weight: 900;
+  letter-spacing: 8px;
+  margin: -10px 0 8px;
+  text-shadow: 0 0 25px #00eaff77;
+}
+
+.inspired {
+  color: #d6b7ff;
+  letter-spacing: 5px;
+  font-size: 12px;
 }
 
 .status {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 45px;
+  gap: 10px;
+  margin: 30px 0 5px;
   padding: 12px 25px;
-  border: 1px solid #00eaff77;
-  background: #00eaff0c;
+  border: 1px solid #00eaff88;
   border-radius: 50px;
-  letter-spacing: 4px;
-  font-size: 12px;
   color: var(--cyan);
-  animation: statusGlow 2s infinite alternate;
+  letter-spacing: 3px;
+  font-size: 12px;
+  animation: pulseGlow 2s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  to { box-shadow: 0 0 25px #00eaff66; }
 }
 
 .dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--cyan);
-  box-shadow: 0 0 15px var(--cyan);
   animation: blink 1s infinite alternate;
 }
 
@@ -197,16 +340,10 @@ select {
   to { opacity: .2; }
 }
 
-@keyframes statusGlow {
-  to { box-shadow: 0 0 25px #00eaff55; }
-}
-
 h1 {
+  font-size: clamp(25px, 5vw, 55px);
+  letter-spacing: 3px;
   margin: 25px auto 15px;
-  font-size: clamp(30px, 5vw, 68px);
-  font-weight: 900;
-  letter-spacing: 4px;
-  line-height: 1.2;
   background: linear-gradient(
     90deg,
     #00eaff,
@@ -219,49 +356,46 @@ h1 {
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  animation: gradientMove 4s linear infinite;
+  animation: textGlow 5s linear infinite;
 }
 
-@keyframes gradientMove {
+@keyframes textGlow {
   to { background-position: 300% 0; }
 }
 
 .intro {
-  max-width: 750px;
-  margin: 20px auto 30px;
-  font-size: 17px;
-  color: #c0bfd7;
+  max-width: 720px;
+  margin: 10px auto 25px;
   line-height: 1.8;
+  color: #c2c2d8;
 }
 
-.divider {
-  width: 70%;
-  max-width: 600px;
-  height: 2px;
-  margin: 35px auto;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--cyan),
-    var(--purple),
-    transparent
-  );
-  box-shadow: 0 0 15px var(--purple);
+.explore {
+  display: inline-block;
+  text-decoration: none;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #1261a0, #6b21a8);
+  border: 1px solid #00eaff88;
+  box-shadow: 0 0 20px #00eaff33;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
 .section-title {
+  font-size: 23px;
   letter-spacing: 5px;
-  font-size: 20px;
-  margin: 30px 0;
+  margin: 35px 0;
 }
 
 .projects {
-  max-width: 1400px;
+  max-width: 1450px;
   margin: auto;
-  padding: 10px 5% 65px;
+  padding: 10px 5% 60px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
 .project {
@@ -269,38 +403,16 @@ h1 {
   position: relative;
   overflow: hidden;
   padding: 30px 18px;
-  background: linear-gradient(145deg, #18182cbb, #080813cc);
-  backdrop-filter: blur(15px);
-  border: 1px solid #ffffff20;
+  background: linear-gradient(145deg, #18182cdd, #080813dd);
+  border: 1px solid #ffffff22;
   border-radius: 20px;
-  transition: transform .35s, box-shadow .35s, border-color .35s;
-  animation: appear .8s ease both;
+  transition: .35s;
 }
 
-.project:nth-child(2) {
-  --accent: #a855f7;
-  animation-delay: .15s;
-}
-
-.project:nth-child(3) {
-  --accent: #ff9f43;
-  animation-delay: .3s;
-}
-
-.project:nth-child(4) {
-  --accent: #49ffad;
-  animation-delay: .45s;
-}
-
-.project:nth-child(5) {
-  --accent: #ff49b9;
-  animation-delay: .6s;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+.project:nth-child(2) { --accent: #a855f7; }
+.project:nth-child(3) { --accent: #ff9f43; }
+.project:nth-child(4) { --accent: #49ffad; }
+.project:nth-child(5) { --accent: #ff49b9; }
 
 .project::before {
   content: "";
@@ -309,13 +421,11 @@ h1 {
   left: -100%;
   width: 100%;
   height: 2px;
-  background: linear-gradient(
-    90deg, transparent, var(--accent), transparent
-  );
-  animation: lightTravel 3s linear infinite;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: cardLight 3s linear infinite;
 }
 
-@keyframes lightTravel {
+@keyframes cardLight {
   to { left: 100%; }
 }
 
@@ -323,118 +433,141 @@ h1 {
 .project:focus-within {
   transform: translateY(-10px);
   border-color: var(--accent);
-  box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 30%, transparent);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .symbol {
   font-size: 42px;
-  margin-bottom: 18px;
-  filter: drop-shadow(0 0 12px var(--accent));
-  animation: iconFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px var(--accent));
+  animation: symbolFloat 3s ease-in-out infinite;
 }
 
-@keyframes iconFloat {
-  50% { transform: translateY(-7px); }
+@keyframes symbolFloat {
+  50% { transform: translateY(-8px); }
 }
 
 .project h2 {
   font-size: 17px;
-  letter-spacing: 1px;
   min-height: 42px;
 }
 
 .project p {
+  color: #b9b9cf;
   font-size: 14px;
-  color: #b5b4ca;
   line-height: 1.6;
   min-height: 65px;
 }
 
 .visit, .soon {
   display: inline-block;
-  padding: 11px 18px;
-  border: 1px solid var(--accent);
-  border-radius: 30px;
   color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 10px 15px;
+  border-radius: 30px;
   text-decoration: none;
   font-size: 11px;
   letter-spacing: 1px;
 }
 
-.visit {
-  box-shadow: 0 0 15px #00eaff44;
-  transition: .3s;
-}
-
 .visit:hover {
   background: var(--cyan);
   color: #000;
-  box-shadow: 0 0 30px var(--cyan);
+}
+
+.legacy {
+  padding: 20px 20px 60px;
+}
+
+.legacy img {
+  display: block;
+  width: min(750px, 100%);
+  margin: auto;
+  border-radius: 18px;
+  border: 1px solid #a855f766;
+  box-shadow: 0 0 35px #a855f733;
 }
 
 footer {
-  padding: 40px 20px;
-  border-top: 1px solid #ffffff20;
-  background: #080815aa;
-  color: #9999b0;
+  padding: 35px 15px;
+  border-top: 1px solid #ffffff22;
+  background: #080815cc;
+  color: #a9a9c0;
   font-size: 12px;
   letter-spacing: 2px;
-  line-height: 2.3;
+  line-height: 2.2;
 }
 
-.dedication {
-  font-size: 16px;
-  letter-spacing: 5px;
-  color: #e8c6ff;
-  text-shadow: 0 0 15px var(--purple);
+footer a {
+  color: #00eaff;
+  text-decoration: none;
 }
 
 @media (max-width: 600px) {
-  header { padding: 15px; }
-  .brand { font-size: 13px; letter-spacing: 2px; }
-  select { padding: 8px; }
-  .hero { padding: 40px 12px 15px; }
-  .logo-frame { width: 100%; border-radius: 13px; }
-  .poster, .scan { border-radius: 11px; }
+  header { padding: 10px 12px; }
+  .brand-name { font-size: 11px; letter-spacing: 1px; }
+  .mini-dc { width: 38px; height: 38px; font-size: 18px; }
+  .hero { min-height: 75vh; padding-top: 25px; }
+  .hero-brand { letter-spacing: 4px; }
+  .inspired { letter-spacing: 3px; }
   .projects { grid-template-columns: 1fr; }
   .project h2, .project p { min-height: 0; }
-  h1 { letter-spacing: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
 </style>
 </head>
 
-<body>
+<body id="home">
 
 <div class="nebula" aria-hidden="true"></div>
 <canvas id="space" aria-hidden="true"></canvas>
 
 <header>
-  <div class="brand">DESSI &amp; CO.</div>
+
+  <a class="home-logo" href="#home" aria-label="Dessi & Co. Home">
+    <div class="mini-dc">DC</div>
+    <span class="brand-name">DESSI &amp; CO.</span>
+  </a>
+
   <select id="language" aria-label="Language">
     <option value="en">English</option>
     <option value="tr">Türkçe</option>
     <option value="de">Deutsch</option>
     <option value="ru">Русский</option>
   </select>
+
 </header>
 
 <main>
 
 <section class="hero">
 
-  <div class="logo-frame">
-    <img class="poster"
-      src="./Futuristisches%20Dessi%20%26%20Co.%20Markenposter.png"
-      alt="Dessi & Co. — Inspired by Despina">
-    <div class="scan" aria-hidden="true"></div>
+  <div class="universe" aria-hidden="true">
+
+    <div class="planet">
+      <div class="earth-map"></div>
+    </div>
+
+    <div class="ring"></div>
+    <div class="ring second"></div>
+    <div class="ring third"></div>
+
+    <div class="dc">
+      <span>DC</span>
+    </div>
+
+    <div class="orbit-star"></div>
+
   </div>
+
+  <div class="hero-brand">DESSI &amp; CO.</div>
+  <div class="inspired">INSPIRED BY DESPINA</div>
 
   <div class="status">
     <span class="dot"></span>
@@ -448,61 +581,78 @@ footer {
     A new universe of ideas, creativity and meaningful projects.
   </p>
 
-  <div class="divider"></div>
-
-  <h2 class="section-title" data-i="3">OUR UNIVERSE</h2>
+  <a class="explore" href="#projects" data-i="3">
+    EXPLORE OUR UNIVERSE ↓
+  </a>
 
 </section>
 
-<section class="projects">
+<section id="projects">
+
+<h2 class="section-title" data-i="4">OUR UNIVERSE</h2>
+
+<div class="projects">
 
   <article class="project">
     <div class="symbol">👁️</div>
     <h2>WTF ODDLY REAL</h2>
-    <p data-i="4">Real stories. Strange facts. Your theory.</p>
+    <p data-i="5">Real stories. Strange facts. Your theory.</p>
     <a class="visit"
       href="https://wtfoddlyreal.com"
       target="_blank"
       rel="noopener noreferrer"
-      data-i="9">EXPLORE NOW</a>
+      data-i="10">EXPLORE NOW</a>
   </article>
 
   <article class="project">
     <div class="symbol">✈️</div>
     <h2>TRAVEL HOLIDAY</h2>
-    <p data-i="5">Discover the world. Create unforgettable memories.</p>
-    <span class="soon" data-i="10">IN DEVELOPMENT</span>
+    <p data-i="6">Discover the world. Create unforgettable memories.</p>
+    <span class="soon" data-i="11">IN DEVELOPMENT</span>
   </article>
 
   <article class="project">
     <div class="symbol">🛍️</div>
     <h2>ETSY STORE</h2>
-    <p data-i="6">Creative designs and unique discoveries.</p>
-    <span class="soon" data-i="11">COMING SOON</span>
+    <p data-i="7">Creative designs and unique discoveries.</p>
+    <span class="soon" data-i="12">COMING SOON</span>
   </article>
 
   <article class="project">
     <div class="symbol">🏪</div>
     <h2>SHOPIFY STORE</h2>
-    <p data-i="7">A new dimension of online shopping.</p>
-    <span class="soon" data-i="11">COMING SOON</span>
+    <p data-i="8">A new dimension of online shopping.</p>
+    <span class="soon" data-i="12">COMING SOON</span>
   </article>
 
   <article class="project">
     <div class="symbol">🤝</div>
     <h2>İYİLİK KÖPRÜSÜ</h2>
-    <p data-i="8">Building bridges between kindness and those in need.</p>
-    <span class="soon" data-i="12">IN PLANNING</span>
+    <p data-i="9">Building bridges between kindness and those in need.</p>
+    <span class="soon" data-i="13">IN PLANNING</span>
   </article>
+
+</div>
+</section>
+
+<section class="legacy">
+
+  <h2 class="section-title" data-i="14">OUR VISION</h2>
+
+  <img
+    src="./Futuristisches%20Dessi%20%26%20Co.%20Markenposter.png"
+    alt="Dessi & Co. original brand poster"
+    loading="lazy">
 
 </section>
 
 </main>
 
 <footer>
-  <div class="dedication">INSPIRED BY DESPINA</div>
-  <div data-i="13">BUSINESS · INNOVATION · IMPACT</div>
+  <div>INSPIRED BY DESPINA</div>
+  <div data-i="15">BUSINESS · INNOVATION · IMPACT</div>
   <div>© <span id="year">2026</span> DESSI &amp; CO.</div>
+  <a href="#home" data-i="16">BACK TO TOP ↑</a>
   <div>dessiandco.com</div>
 </footer>
 
@@ -513,6 +663,7 @@ const translations = {
     "COMING SOON",
     "THE FUTURE IS UNWRITTEN.",
     "Where imagination meets technology. A new universe of ideas, creativity and meaningful projects.",
+    "EXPLORE OUR UNIVERSE ↓",
     "OUR UNIVERSE",
     "Real stories. Strange facts. Your theory.",
     "Discover the world. Create unforgettable memories.",
@@ -523,13 +674,16 @@ const translations = {
     "IN DEVELOPMENT",
     "COMING SOON",
     "IN PLANNING",
-    "BUSINESS · INNOVATION · IMPACT"
+    "OUR VISION",
+    "BUSINESS · INNOVATION · IMPACT",
+    "BACK TO TOP ↑"
   ],
 
   tr: [
     "ÇOK YAKINDA",
     "GELECEK HENÜZ YAZILMADI.",
     "Hayal gücünün teknolojiyle buluştuğu yer. Fikirlerin, yaratıcılığın ve anlamlı projelerin yeni evreni.",
+    "EVRENİMİZİ KEŞFET ↓",
     "PROJELERİMİZ",
     "Gerçek hikâyeler. Tuhaf gerçekler. Senin teorin.",
     "Dünyayı keşfet. Unutulmaz anılar biriktir.",
@@ -540,13 +694,16 @@ const translations = {
     "GELİŞTİRİLİYOR",
     "ÇOK YAKINDA",
     "PLANLAMA AŞAMASINDA",
-    "TİCARET · YENİLİK · TOPLUMSAL FAYDA"
+    "VİZYONUMUZ",
+    "TİCARET · YENİLİK · TOPLUMSAL FAYDA",
+    "BAŞA DÖN ↑"
   ],
 
   de: [
     "DEMNÄCHST",
     "DIE ZUKUNFT IST NOCH UNGESCHRIEBEN.",
     "Wo Fantasie auf Technologie trifft. Ein neues Universum voller Ideen, Kreativität und sinnvoller Projekte.",
+    "UNSER UNIVERSUM ENTDECKEN ↓",
     "UNSER UNIVERSUM",
     "Wahre Geschichten. Seltsame Fakten. Deine Theorie.",
     "Entdecke die Welt. Schaffe unvergessliche Erinnerungen.",
@@ -557,13 +714,16 @@ const translations = {
     "IN ENTWICKLUNG",
     "DEMNÄCHST",
     "IN PLANUNG",
-    "BUSINESS · INNOVATION · SOZIALE WIRKUNG"
+    "UNSERE VISION",
+    "BUSINESS · INNOVATION · SOZIALE WIRKUNG",
+    "NACH OBEN ↑"
   ],
 
   ru: [
     "СКОРО",
     "БУДУЩЕЕ ЕЩЁ НЕ НАПИСАНО.",
     "Место, где воображение встречается с технологиями. Новая вселенная идей, творчества и значимых проектов.",
+    "ОТКРОЙТЕ НАШУ ВСЕЛЕННУЮ ↓",
     "НАША ВСЕЛЕННАЯ",
     "Реальные истории. Странные факты. Ваша теория.",
     "Откройте мир. Создавайте незабываемые воспоминания.",
@@ -574,14 +734,16 @@ const translations = {
     "В РАЗРАБОТКЕ",
     "СКОРО",
     "В ПЛАНАХ",
-    "БИЗНЕС · ИННОВАЦИИ · СОЦИАЛЬНАЯ ПОЛЬЗА"
+    "НАШЕ ВИДЕНИЕ",
+    "БИЗНЕС · ИННОВАЦИИ · СОЦИАЛЬНАЯ ПОЛЬЗА",
+    "НАВЕРХ ↑"
   ]
 };
 
 const picker = document.getElementById("language");
 
 function changeLanguage(lang) {
-  if (!translations[lang]) lang = "en";
+  if (!Object.hasOwn(translations, lang)) lang = "en";
 
   document.documentElement.lang = lang;
   picker.value = lang;
@@ -613,8 +775,23 @@ picker.addEventListener("change", () => {
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
+document.querySelectorAll('a[href="#home"]').forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
 
-// ANIMATED SPACE BACKGROUND
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches ? "auto" : "smooth"
+    });
+
+    history.replaceState(null, "", location.pathname + location.search);
+  });
+});
+
+
+// LIVING SPACE
 
 const canvas = document.getElementById("space");
 const ctx = canvas.getContext("2d");
@@ -623,9 +800,12 @@ const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 );
 
-let stars = [];
 let width, height;
+let stars = [];
+let meteors = [];
 let animationId = null;
+let lastTime = 0;
+let nextMeteor = 0;
 
 function resizeSpace() {
   width = window.innerWidth;
@@ -638,23 +818,41 @@ function resizeSpace() {
 
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  const count = width < 600 ? 100 : 220;
+  stars = Array.from(
+    { length: width < 600 ? 120 : 260 },
+    () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      size: Math.random() * 2 + .3,
+      speed: Math.random() * 65 + 15,
+      phase: Math.random() * Math.PI * 2
+    })
+  );
+}
 
-  stars = Array.from({ length: count }, () => ({
+function createMeteor() {
+  meteors.push({
     x: Math.random() * width,
-    y: Math.random() * height,
-    size: Math.random() * 1.8 + .3,
-    speed: Math.random() * .8 + .15,
-    phase: Math.random() * Math.PI * 2
-  }));
+    y: -20,
+    speed: 350 + Math.random() * 250,
+    life: 1.8
+  });
 }
 
 function drawSpace(time = 0) {
+
+  const dt = lastTime
+    ? Math.min((time - lastTime) / 1000, .05)
+    : 0;
+
+  lastTime = time;
+
   ctx.clearRect(0, 0, width, height);
 
   stars.forEach(star => {
+
     if (!reducedMotion.matches) {
-      star.y += star.speed;
+      star.y += star.speed * dt;
 
       if (star.y > height) {
         star.y = 0;
@@ -664,13 +862,51 @@ function drawSpace(time = 0) {
 
     const alpha = reducedMotion.matches
       ? .7
-      : .45 + Math.sin(time * .002 + star.phase) * .35;
+      : .6 + Math.sin(time * .003 + star.phase) * .35;
 
     ctx.beginPath();
     ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(200,225,255,${alpha})`;
+    ctx.fillStyle = `rgba(210,235,255,${alpha})`;
     ctx.fill();
+
   });
+
+  if (!reducedMotion.matches) {
+
+    if (time > nextMeteor) {
+      createMeteor();
+      nextMeteor = time + 1800 + Math.random() * 2500;
+    }
+
+    meteors.forEach(meteor => {
+
+      meteor.x -= meteor.speed * dt * .65;
+      meteor.y += meteor.speed * dt;
+      meteor.life -= dt;
+
+      const gradient = ctx.createLinearGradient(
+        meteor.x,
+        meteor.y,
+        meteor.x + 65,
+        meteor.y - 100
+      );
+
+      gradient.addColorStop(0, "#ffffff");
+      gradient.addColorStop(.2, "#00eaff");
+      gradient.addColorStop(1, "#00eaff00");
+
+      ctx.beginPath();
+      ctx.moveTo(meteor.x, meteor.y);
+      ctx.lineTo(meteor.x + 65, meteor.y - 100);
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+    });
+
+    meteors = meteors.filter(m => m.life > 0);
+
+  }
 
   if (!reducedMotion.matches && !document.hidden) {
     animationId = requestAnimationFrame(drawSpace);
@@ -678,25 +914,39 @@ function drawSpace(time = 0) {
 }
 
 function restartSpace() {
+
   if (animationId !== null) {
     cancelAnimationFrame(animationId);
   }
 
   animationId = null;
+  lastTime = 0;
+  nextMeteor = 0;
+  meteors = [];
+
   drawSpace();
 }
 
-window.addEventListener("resize", () => {
+if (ctx) {
+
+  window.addEventListener("resize", () => {
+    resizeSpace();
+    restartSpace();
+  });
+
+  document.addEventListener(
+    "visibilitychange",
+    restartSpace
+  );
+
+  reducedMotion.addEventListener(
+    "change",
+    restartSpace
+  );
+
   resizeSpace();
   restartSpace();
-});
-
-document.addEventListener("visibilitychange", restartSpace);
-
-reducedMotion.addEventListener("change", restartSpace);
-
-resizeSpace();
-restartSpace();
+}
 
 </script>
 
